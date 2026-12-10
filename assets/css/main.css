@@ -823,6 +823,10 @@ ul { list-style: none; }
   background: rgba(59,130,246,0.10);
   border-color: rgba(59,130,246,0.25);
 }
+.camelyon-card .releve-media img {
+  border-color: rgba(59,130,246,0.25);
+  box-shadow: 0 16px 40px rgba(59,130,246,0.15);
+}
 
 .hero-project-cta {
   display: flex;
