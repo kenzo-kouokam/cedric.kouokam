@@ -72,8 +72,8 @@ Je construis des solutions à forte valeur métier — des pipelines ML sur data
 - Pipeline complet : téléchargement Kaggle, contrôle SHA-256, nettoyage, Parquet, `lineage.json`
 - **EDA** avec SQL DuckDB, tests d'hypothèses (Mann-Whitney, Chi², Benjamini-Hochberg)
 - **5 modèles comparés** via MLflow sur CV PR-AUC et écart de surapprentissage ; `xgboost_prudent` retenu
-- **ROC-AUC 0,894**, **PR-AUC 0,191** (test), **rappel 57,2 %** à un FPR de 5,7 %
-- Contrainte métier : ≤ 5 % de faux positifs (vérification manuelle, pas de refus automatique)
+- Seuil fixé sur la validation croisée pour viser **5 % de faux positifs** (vérification manuelle, pas de refus automatique)
+- Test (mois 6-7, évalué une seule fois) : **ROC-AUC 0,893**, **PR-AUC 0,191**, **rappel 57,2 %**, précision 12,4 %, FPR 5,7 % (dérive temporelle)
 - **API FastAPI** (`/health`, `/predict`) + image Docker + 4 tests pytest + CI GitHub Actions verte
 
 **Stack technique :** `scikit-learn 1.9` · `XGBoost 3.4` · `MLflow 3.17` · `FastAPI` · `Docker` · `GitHub Actions` · `DuckDB` · `pytest`

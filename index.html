@@ -332,9 +332,9 @@
           <div class="releve-body">
             <div class="releve-text">
               <h3 class="project-title">🏦 Détection de fraude à l'ouverture de compte</h3>
-              <p class="project-desc">Projet fil rouge Epitech MBA 2 en équipe de 5 — <strong>rôle : Développeur</strong> (code, pipeline, MLflow, API, Docker, CI). Données synthétiques Feedzai NeurIPS 2022 : <strong>1 000 000 demandes</strong> d'ouverture de compte, 1,10 % de fraude, découpage temporel strict (mois 0-5 → test). <strong>5 modèles</strong> comparés via MLflow sur CV PR-AUC et écart de surapprentissage ; <code>xgboost_prudent</code> retenu (ROC-AUC 0,894, PR-AUC 0,191 en test). Contrainte métier : ≤ 5 % de faux positifs (vérification manuelle, pas de refus automatique). Rappel <strong>57,2 %</strong> au seuil choisi. API FastAPI servie dans une image Docker, 4 tests pytest, CI verte.</p>
+              <p class="project-desc">Projet fil rouge Epitech MBA 2 en équipe de 5 — <strong>rôle : Développeur</strong> (code, pipeline, MLflow, API, Docker, CI). Données synthétiques Feedzai NeurIPS 2022 : <strong>1 000 000 demandes</strong> d'ouverture de compte, 1,10 % de fraude, découpage temporel strict (mois 0-5 entraînement, mois 6-7 test). <strong>5 modèles</strong> comparés via MLflow sur CV PR-AUC et écart de surapprentissage ; <code>xgboost_prudent</code> retenu, seuil fixé sur la validation croisée pour viser 5 % de faux positifs (vérification manuelle, pas de refus automatique). En test, évalué une seule fois : ROC-AUC 0,893, PR-AUC 0,191, rappel <strong>57,2 %</strong>, 5,7 % de faux positifs à cause de la dérive temporelle. API FastAPI servie dans une image Docker, 4 tests pytest, CI verte.</p>
               <div class="project-metrics">
-                <span class="metric highlight">ROC-AUC 0,894</span>
+                <span class="metric highlight">ROC-AUC 0,893 (test)</span>
                 <span class="metric">Rappel 57,2 %</span>
                 <span class="metric">1 000 000 demandes</span>
                 <span class="metric">5 modèles MLflow</span>
