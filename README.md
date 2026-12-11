@@ -11,7 +11,7 @@
 
 ## 🎯 Profil
 
-Parcours hybride **Génie Logiciel → Data Science & IA**, je maîtrise l'ensemble de la chaîne data : de la collecte et du nettoyage jusqu'à la modélisation ML, la restitution en dashboard — et l'**automatisation de bout en bout** via des agents IA et workflows no-code.  
+Parcours hybride **Génie Logiciel → Data Science & IA**, je maîtrise l'ensemble de la chaîne data : de la collecte et du nettoyage jusqu'à la modélisation ML, le deep learning, la restitution en dashboard — et l'**automatisation de bout en bout** via des agents IA et workflows no-code.  
 Je construis des solutions à forte valeur métier — des pipelines ML sur datasets réels aux recommandations business concrètes, jusqu'aux systèmes autonomes qui éliminent les tâches répétitives à zéro intervention humaine.
 
 ---
@@ -58,10 +58,42 @@ Je construis des solutions à forte valeur métier — des pipelines ML sur data
 - Développé un pipeline **NLP de détection de label noise** pour identifier les produits mal catégorisés
 - Construit un **algorithme de recatégorisation automatique** dans la taxonomie existante (univers → nature) sans créer de nouvelle catégorie
 - Développé un **extracteur automatique de dimensions et couleurs** depuis les descriptions produit
-  *(ex : `"Matelas mousse 140x190 cm"` → `140*190`)*
-- Pipeline de validation cohérence taxonomique : catégorie macro → sous-catégorie
 
 **Stack technique :** `pandas` · `re (Regex)` · `scikit-learn` · `NLP` · `classification supervisée`
+
+---
+
+### 🔐 Projet 4 — Détection de fraude à l'ouverture de compte bancaire · MLOps
+> `Python` · `XGBoost` · `scikit-learn` · `MLflow` · `FastAPI` · `Docker` · `GitHub Actions` · `DuckDB`
+
+**Contexte :** Détecter la fraude à l'ouverture de compte bancaire — 1 000 000 demandes, 1,10 % de fraude, données synthétiques Feedzai NeurIPS 2022.
+
+**Ce que j'ai fait (rôle Développeur, équipe de 5) :**
+- Pipeline complet : téléchargement Kaggle, contrôle SHA-256, nettoyage, Parquet, `lineage.json`
+- **EDA** avec SQL DuckDB, tests d'hypothèses (Mann-Whitney, Chi², Benjamini-Hochberg)
+- **5 modèles comparés** via MLflow sur CV PR-AUC et écart de surapprentissage ; `xgboost_prudent` retenu
+- **ROC-AUC 0,894**, **PR-AUC 0,191** (test), **rappel 57,2 %** à un FPR de 5,7 %
+- Contrainte métier : ≤ 5 % de faux positifs (vérification manuelle, pas de refus automatique)
+- **API FastAPI** (`/health`, `/predict`) + image Docker + 4 tests pytest + CI GitHub Actions verte
+
+**Stack technique :** `scikit-learn 1.9` · `XGBoost 3.4` · `MLflow 3.17` · `FastAPI` · `Docker` · `GitHub Actions` · `DuckDB` · `pytest`
+
+---
+
+### 🏠 Projet 5 — DPE Paris — Ciblage des passoires thermiques · [Application](https://kenzo-kouokam-dpe-paris-decision-streamlit-app-sgmurd.streamlit.app) · [Code](https://github.com/kenzo-kouokam/dpe-paris-decision)
+> `Python` · `scikit-learn` · `Streamlit` · `Plotly` · `Monte-Carlo` · `API ADEME`
+
+**Contexte :** Loi Climat et Résilience — les logements classés G sont interdits à la location depuis 2025, les F en 2028. Un bailleur parisien ne sait pas quels appartements diagnostiquer en premier.
+
+**Ce que j'ai fait (reconstruction solo) :**
+- Collecte par API ADEME (pagination par curseur) : **847 298 DPE** après nettoyage (Paris, 2021-2026)
+- **Évaluation temporelle stricte** : chaque année de test prédite par un modèle entraîné sur les années précédentes, sans fuite
+- `HistGradientBoosting` trouve **42 à 49 % des passoires** en diagnostiquant 20 % du parc (vs 26–37 % pour les règles simples)
+- **Monte-Carlo 10 000 tirages** : ne rien faire coûte 5,23 M€ sur 2027-2031 ; cibler avec l'outil économise **542 k€** par rapport à la meilleure règle gratuite
+- **Streamlit 6 pages** pour le décideur non-technique : simulateur, carte animée, preuve technique, export CSV
+- Conformité RGPD, AI Act, loi Climat intégrée (avertissement éthique dans l'app)
+
+**Stack technique :** `scikit-learn` · `Streamlit` · `Plotly` · `pandas` · `GeoJSON` · `API ADEME (data-fair)` · `joblib` · `PyArrow`
 
 ---
 
@@ -85,14 +117,25 @@ Je construis des solutions à forte valeur métier — des pipelines ML sur data
 - **Rôle P5 (Enzo)** : 4 templates HTML email, Gmail SMTP + Nodemailer, idempotence anti-doublon
 - ROI estimé : 17 617 €/mois marge additionnelle · break-even à 1 prestation (217 € marge nette)
 
-### 🩺 Relève — Automatisation d'une agence d'intérim santé · [Démo](https://github.com/kenzo-kouokam/releve#️-démo) · [Code](https://github.com/kenzo-kouokam/releve)
+---
+
+### 🩺 Relève — Automatisation d'une agence d'intérim santé · [Code](https://github.com/kenzo-kouokam/releve)
 > `n8n` · `Webhooks HMAC` · `Slack API` · `Airtable` · `Redis` · `NestJS` · `Nuxt` · `Docker`
 
 - Agence d'intérim numérique pour aides-soignants en EHPAD — équipe de 5, 11 jours, démonstration en direct
 - **Rôle Data analyst (Enzo) : toute l'automatisation** — 3 workflows n8n (57 nœuds) déclenchés par des webhooks signés HMAC
 - Alertes urgentes plafonnées à 3/jour (compteurs Redis) · relances avec escalade humaine · confirmation de mission · suivi Slack · journal Airtable non bloquant
-- **RGPD** : aucune donnée nominative vers les services tiers (références pseudonymes), correctif d'une fuite de données dans l'API
-- Testé en coupant volontairement l'API · cahier des charges (93 exigences) et chiffrage (48 jours-homme)
+- **RGPD** : aucune donnée nominative vers les services tiers (références pseudonymes)
+
+---
+
+### 🛡️ LeadGuard — Contrôle et livraison des leads · [Démo](https://kenzo-kouokam.github.io/edilead-leadguard-poc/?demo=1) · [Code](https://github.com/kenzo-kouokam/edilead-leadguard-poc)
+> `JavaScript` · `n8n` · `API REST` · `Chart.js` · `RGPD`
+
+- Prototype de back-office de contrôle qualité des leads — projet individuel
+- **7 règles de validation** (doublons, champs obligatoires, formats, RGPD), délivrance API avec gestion 400/401/500
+- 3 workflows n8n, reporting hebdomadaire automatisé, dashboard Chart.js
+- **300 leads contrôlés, 0 anomalie non détectée**
 
 ---
 
@@ -107,7 +150,6 @@ Je construis des solutions à forte valeur métier — des pipelines ML sur data
 - **KNN retenu** (k=11, distance) : **93.1% accuracy · AUC 0.98** · variable star : `loyal_business` (corrélation 0.56)
 - **Dashboard Streamlit 5 pages** déployé sur Streamlit Cloud :
   - Vue d'ensemble · Facteurs de satisfaction · Performance des modèles · Simulateur de risque · Recommandations
-- Livrables consulting : notebook bilingue (FR/EN), rapport 10 pages, présentation 14 slides
 
 ---
 
@@ -118,6 +160,27 @@ Je construis des solutions à forte valeur métier — des pipelines ML sur data
 - **656 PMEs scrapées** sur 5 verticaux et 12 codes NAF, dédupliquées et scorées
 - **211 lettres de motivation personnalisées** générées automatiquement avec LLM
 - Résultats versés dans un **CRM Notion** via API — zéro intervention manuelle
+
+---
+
+## 🧠 Deep Learning & Imagerie médicale
+
+### 🧬 CAMELYON17 — Détection de métastases par deep learning · [Code](https://github.com/kenzo-kouokam/detection-metastases-camelyon17)
+> `PyTorch` · `ResNet-18` · `Transfer learning` · `Macenko` · `scikit-learn` · `pytest`
+
+**Contexte :** Challenge d'imagerie médicale Epitech MBA 2 — détecter des métastases du cancer du sein dans des images de ganglions issues de 5 hôpitaux néerlandais (455 954 patchs, Stanford WILDS).
+
+**Rôle : Lead Data et colorimétrie (P1) — équipe de 5 :**
+- Découpage des patchs **sans fuite de données** (partition par patiente, pas par lame)
+- Mesure et correction du **domain shift** inter-hôpital : Delta-E de 16 → 3,4 avec normalisation Macenko (5,5 ms/patch)
+- Module de normalisation PyTorch intégré au pipeline de preprocessing
+
+**Résultats de l'équipe :**
+- **ROC-AUC 0,959** sur un hôpital de test jamais vu — **ROC-AUC 0,935** après correction colorimétrique
+- Rappel 90 % sur un hôpital → 70 % sur un autre (domain shift) : point clé pour tout déploiement médical
+- **51,7 %** de patchs correctement classés vs 20 % sans normalisation colorimétrique
+
+**Stack technique :** `PyTorch` · `ResNet-18` · `scikit-learn` · `Macenko` · `pytest` · `Python`
 
 ---
 
@@ -163,20 +226,22 @@ Je construis des solutions à forte valeur métier — des pipelines ML sur data
 
 ---
 
-## 🛠️ Compétences Techniques (10 domaines)
+## 🛠️ Compétences Techniques (12 domaines)
 
 | Domaine | Compétences |
 |---|---|
-| **Machine Learning** | scikit-learn, XGBoost, Random Forest, KNN, SVM, K-Means, SMOTE, LR, Feature Engineering, GridSearchCV, Optimisation seuil, Cross-validation, cleanlab |
+| **Machine Learning** | scikit-learn, XGBoost, Random Forest, KNN, SVM, K-Means, SMOTE, LR, Feature Engineering, GridSearchCV, Optimisation seuil, Cross-validation, cleanlab, HistGradientBoosting, Monte-Carlo, Évaluation temporelle |
+| **Deep Learning** | PyTorch, ResNet-18 · Transfer learning, Macenko (colorimétrie), Grad-CAM, Domain shift, Dataset WILDS · CAMELYON17 |
 | **NLP & Analyse texte** | TF-IDF, Label Noise Detection, Classification textuelle, Regex, Extraction d'entités, Pipeline NLP, Génération LM personnalisée, Scoring qualité texte |
-| **IA & Automatisation** | Agents IA, LLM (Claude·GPT·Qwen3), Groq·Ollama, n8n, Make·Zapier, Prompt Engineering, Reverse Engineering API, Playwright, Scraping web, CRM automation, Webhooks signés (HMAC), Orchestration événementielle, Slack API |
-| **Analyse de données** | EDA, KPI, Feature Engineering, Segmentation clients, Analyse de satisfaction, Chi²·Mann-Whitney, AUC/ROC·F1·Recall |
+| **IA & Automatisation** | Agents IA, LLM (Claude·GPT·Qwen3), Groq·Ollama, n8n, Make·Zapier, Prompt Engineering, Reverse Engineering API, Playwright, Scraping web, CRM automation, Webhooks signés (HMAC), Slack API |
+| **Analyse de données** | EDA, KPI, Feature Engineering, Segmentation clients, Analyse de satisfaction, Chi²·Mann-Whitney, AUC/ROC·F1·Recall, Prévisionnel·ROI·point mort |
 | **BI & Visualisation** | Power BI, DAX, Tableau, Streamlit, Plotly, Dashboards déployés, Matplotlib, Seaborn, Google Analytics, Excel·VBA, SAS |
-| **Bases de données** | SQL (MySQL·Oracle·SQLite), NoSQL (MongoDB), Notion API, Modélisation, Airtable, PostgreSQL·PostGIS, Redis |
-| **Data Engineering** | ETL, Web scraping multi-sources, Enrichissement données, Déduplication, Scoring & filtrage, Automatisation, Contrôle qualité |
-| **Dev & Outils** | Python, JS·TS, React·Next.js, FastAPI, Streamlit, HTML·CSS, Angular, Git·GitHub, Jupyter·VS Code·Cursor, Agile/Scrum, Docker·Compose, NestJS·Nuxt, pnpm·Monorepo |
-| **Consulting & Communication** | Rapports de consulting, Recommandations business, Présentation orale, Docs de passation, Vulgarisation Data, Formation équipes, Cahier des charges, Chiffrage jours-homme, Analyse concurrentielle, Démo client en direct |
-| **Sécurité & Conformité** | RGPD, Minimisation·Pseudonymisation, Sous-traitants hors UE, HMAC SHA-256, Gestion des secrets, Jetons de service, Tests de panne, Droit de l'intérim (loi Valletoux) |
+| **Bases de données** | SQL (MySQL·Oracle·SQLite), NoSQL (MongoDB), Notion API, Modélisation, Airtable, PostgreSQL·PostGIS, Redis, DuckDB |
+| **Data Engineering** | ETL, Web scraping multi-sources, Enrichissement données, Déduplication, Scoring & filtrage, Automatisation, Contrôle qualité, Open data (INSEE·IGN·OSM·ADEME), GeoJSON·Plotly Maps, Tests automatisés (pytest) |
+| **MLOps & Industrialisation** | MLflow, GitHub Actions·CI/CD, Évaluation sans fuite temporelle, Comparaison multi-modèles, Intervalles de confiance (bootstrap), API de scoring (FastAPI + Docker), Modèle versionné (joblib) |
+| **Dev & Outils** | Python, JS·TS, React·Next.js, FastAPI, Streamlit, HTML·CSS, Angular, Git·GitHub, Jupyter·VS Code·Cursor, Agile/Scrum, Docker·Compose, NestJS·Nuxt |
+| **Consulting & Communication** | Rapports de consulting, Recommandations business, Présentation orale, Vulgarisation Data, Formation équipes, Cahier des charges, Chiffrage jours-homme, Démo client en direct |
+| **Sécurité & Conformité** | RGPD, Minimisation·Pseudonymisation, HMAC SHA-256, Gestion des secrets, Droit de l'intérim (loi Valletoux), AI Act, Conformité loi Climat |
 
 ---
 
